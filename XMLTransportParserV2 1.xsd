@@ -1,0 +1,1121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema 
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    elementFormDefault="unqualified"
+    attributeFormDefault="unqualified">
+
+<xs:element name="MercuryGate">
+    <xs:complexType>
+        <xs:sequence>
+            <xs:element ref="Header"/>
+            <xs:choice>
+                <xs:sequence>
+                    <xs:element ref="Load" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+                <xs:sequence>
+                    <xs:element ref="MasterBillOfLading" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+            </xs:choice>
+        </xs:sequence>
+
+        <!-- allow attribute -->
+        <xs:attribute name="specVersion" type="xs:string" use="optional"/>
+    </xs:complexType>
+</xs:element>
+
+    <xs:complexType name="TypeAction">
+        <xs:simpleContent>
+            <xs:extension base="xs:date">
+                <xs:attribute name="type" type="xs:string" use="optional"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+	
+	<xs:element name="Header">
+		<xs:complexType>
+			<xs:all>
+				<xs:element name="SenderID" type="xs:string" minOccurs="0"/>
+				<xs:element name="ReceiverID" type="xs:string" minOccurs="0"/>
+				<xs:element name="DocTypeID" type="xs:string" minOccurs="0"/>
+				<xs:element name="DocCount" type="xs:int" minOccurs="0"/>
+				<xs:element name="Date" type="TypeAction" minOccurs="0"/>
+				<xs:element name="Action" type="TypeAction" minOccurs="0"/>
+			</xs:all>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Load" type="TypeLoad"/>
+	<xs:element name="MasterBillOfLading" type="TypeLoad"/>
+	<xs:element name="Enterprise">
+		<xs:complexType>
+			<xs:attribute name="name" type="xs:string"/>
+			<xs:attribute name="customerAcctNum" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ReferenceNumbers">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="ReferenceNumber" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ReferenceNumber">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="TypeVariableString_1_255">
+					<xs:attribute name="type" type="xs:string" use="required"/>
+					<xs:attribute name="isPrimary" type="xs:boolean" use="required"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Notes">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Note" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Payment">
+		<xs:complexType>
+			<xs:all>
+				<xs:element name="Method" type="xs:string" minOccurs="1" maxOccurs="1"/>
+				<xs:element ref="BillTo" minOccurs="0" maxOccurs="1"/>
+			</xs:all>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="BillTo" type="TypeLocationEnvelope"/>
+	<xs:element name="Address">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="AppointmentTime" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="ReferenceNumbers" minOccurs="0"/>
+				<xs:element name="LocationCode" type="xs:string" minOccurs="0"/>
+				<xs:element name="Name" type="xs:string" minOccurs="0"/>
+				<xs:element name="AddrLine1" type="xs:string" minOccurs="0"/>
+				<xs:element name="AddrLine2" type="xs:string" minOccurs="0"/>
+				<xs:element name="City" type="xs:string" minOccurs="0"/>
+				<xs:element name="StateProvince" type="xs:string" minOccurs="0"/>
+				<xs:element name="PostalCode" type="xs:string" minOccurs="0"/>
+				<xs:element name="CountryCode" type="xs:string" minOccurs="0"/>
+				<xs:element name="TimeZone" type="xs:string" minOccurs="0"/>
+				<xs:element name="Comments" type="xs:string" minOccurs="0"/>
+				<xs:element ref="GeoLoc" minOccurs="0"/>
+				<xs:element ref="Contacts" minOccurs="0"/>
+				<xs:element name="Services" minOccurs="0">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element ref="Service" minOccurs="0" maxOccurs="unbounded"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+			<xs:attribute name="type" type="xs:string"/>
+			<xs:attribute name="isResidential" type="xs:boolean"/>
+			<xs:attribute name="isPrimary" type="xs:boolean"/>
+			<xs:attribute name="isActive" type="xs:boolean"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ItemGroups">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="ItemGroup" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ItemGroup">
+		<xs:complexType>
+			<xs:all>
+				<xs:element ref="LineItem" minOccurs="1"/>
+				<xs:element name="Description" type="xs:string" minOccurs="0"/>
+				<xs:element name="Commodity" type="xs:string" minOccurs="0"/>
+				<xs:element name="Dimensions" type="TypeItemDimensions" minOccurs="0"/>
+				<xs:element ref="MonetaryValue" minOccurs="0"/>
+				<xs:element ref="ContainedBy" minOccurs="0"/>
+				<xs:element name="Stackability" type="xs:int" minOccurs="0"/>
+				<xs:element name="TrackingNumber" type="xs:string" minOccurs="0"/>
+				<xs:element name="DeliveryStatus" type="xs:string" minOccurs="0"/>
+				<xs:element name="EquipmentRequired" type="xs:boolean" minOccurs="0"/>
+				<xs:element name="TemperatureRange" minOccurs="0">
+					<xs:complexType>
+						<xs:attribute name="MinTemperature" type="xs:float"/>
+						<xs:attribute name="MaxTemperature" type="xs:float"/>
+						<xs:attribute name="TemperatureUnits" type="TypeTemperatureUOM"/>
+						<xs:attribute name="TemperatureRangeAlias" type="xs:string"/>
+					</xs:complexType>
+				</xs:element>
+				<xs:element ref="VGM" minOccurs="0"/>
+				<xs:element ref="FreightClasses" minOccurs="0"/>
+				<xs:element ref="Weights" minOccurs="0"/>
+				<xs:element ref="Quantities" minOccurs="0"/>
+				<xs:element name="ReferenceNumbers" type="TypeItemReferences" minOccurs="0"/>
+				<xs:element ref="HazardousFlag" minOccurs="0"/>
+				<xs:element ref="NmfcCode" minOccurs="0"/>
+				<xs:element name="PurchaseOrderReference" type="TypeVariableString_1_255" minOccurs="0"/>
+			</xs:all>
+			<xs:attribute name="id" type="xs:string"/>
+			<xs:attribute name="isShipUnit" type="xs:boolean"/>
+			<xs:attribute name="isHandlingUnit" type="xs:boolean"/>
+			<xs:attribute name="sequence" type="xs:int"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="LineItem">
+		<xs:complexType>
+			<xs:all>
+				<xs:element name="ItemId" type="xs:string" minOccurs="0"/>
+				<xs:element ref="Cube" minOccurs="0"/>
+				<xs:element name="HarmonizedTariffCode" type="xs:string" minOccurs="0"/>
+				<xs:element name="CustomsValue" type="xs:double" minOccurs="0"/>
+				<xs:element name="CustomsValueCurrency" type="xs:string" minOccurs="0"/>
+				<xs:element name="InsuredValue" type="xs:double" minOccurs="0"/>
+				<xs:element name="InsuredValueCurrency" type="xs:string" minOccurs="0"/>
+				<xs:element name="AESExportCode" type="xs:string" minOccurs="0"/>
+				<xs:element name="CustomerPartNum" type="xs:string" minOccurs="0"/>
+				<xs:element name="ManufacturerPartNum" type="xs:string" minOccurs="0"/>
+				<xs:element name="DistributorPartNum" type="xs:string" minOccurs="0"/>
+				<xs:element name="ScheduleBNumber" type="xs:string" minOccurs="0"/>
+				<xs:element name="Domestic" type="xs:string" minOccurs="0"/>
+				<xs:element name="ECCN" type="xs:string" minOccurs="0"/>
+				<xs:element name="OriginationCountry" type="xs:string" minOccurs="0"/>
+				<xs:element name="ManufacturingCountry" type="xs:string" minOccurs="0"/>
+				<xs:element ref="NmfcCode" minOccurs="0"/>
+				<xs:element name="StccCode" type="xs:string" minOccurs="0"/>
+				<xs:element name="LicenseNumber" type="xs:string" minOccurs="0"/>
+				<xs:element name="LicenseType" type="xs:string" minOccurs="0"/>
+				<xs:element ref="HazardousFlag" minOccurs="0"/>
+				<xs:element ref="HazMatDetail" minOccurs="0"/>
+				<xs:element name="TemperatureRange" minOccurs="0">
+					<xs:complexType>
+						<xs:attribute name="min" type="xs:float"/>
+						<xs:attribute name="max" type="xs:float"/>
+						<xs:attribute name="uom" type="TypeTemperatureUOM"/>
+						<xs:attribute name="code" type="xs:string"/>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="FreightClass" type="xs:float" minOccurs="0"/>
+			</xs:all>
+			<xs:attribute name="lineNumber" type="xs:long"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="NmfcCode" type="xs:string"/>
+	<xs:element name="HazardousFlag" abstract="true" type="xs:boolean"/>
+	<xs:element name="HazardousMaterial" type="xs:boolean" substitutionGroup="HazardousFlag"/>
+	<xs:element name="Hazardous" type="xs:boolean" substitutionGroup="HazardousFlag"/>
+	<xs:element name="VGM">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Weight">
+					<xs:complexType mixed="false">
+						<xs:simpleContent>
+							<xs:extension base="xs:double">
+								<xs:attribute name="uom" type="xs:string" use="required"/>
+							</xs:extension>
+						</xs:simpleContent>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="FreightClasses">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="FreightClass" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="MonetaryValue">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:double">
+					<xs:attribute name="type" type="xs:string"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ContainedBy">
+		<xs:complexType>
+			<xs:attribute name="id" type="xs:string" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="FreightClass">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:float">
+					<xs:attribute name="type" use="optional">
+						<xs:simpleType>
+							<xs:restriction base="xs:string">
+								<xs:enumeration value=""/>
+								<xs:enumeration value="ordered"/>
+								<xs:enumeration value="delivered"/>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:attribute>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Cube">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute name="uom">
+						<xs:simpleType>
+							<xs:restriction base="xs:string">
+								<xs:enumeration value="cbf">
+									<xs:annotation>
+										<xs:documentation>Cubic Feet</xs:documentation>
+									</xs:annotation>
+								</xs:enumeration>
+								<xs:enumeration value="cbi">
+									<xs:annotation>
+										<xs:documentation>Cubic Inches</xs:documentation>
+									</xs:annotation>
+								</xs:enumeration>
+								<xs:enumeration value="cbm">
+									<xs:annotation>
+										<xs:documentation>Cubic Meters</xs:documentation>
+									</xs:annotation>
+								</xs:enumeration>
+								<xs:enumeration value="ccm">
+									<xs:annotation>
+										<xs:documentation>Cubic Centimeters</xs:documentation>
+									</xs:annotation>
+								</xs:enumeration>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:attribute>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="HazMatDetail">
+		<xs:complexType>
+			<xs:all>
+				<xs:element name="HazMatClass" type="xs:string" minOccurs="0"/>
+				<xs:element name="HazMatID" type="xs:string" minOccurs="0"/>
+				<xs:element name="ProperShippingName" type="xs:string" minOccurs="0"/>
+				<xs:element name="PackageGroup" type="xs:string" minOccurs="0"/>
+				<xs:element name="ContactName" type="xs:string" minOccurs="0"/>
+				<xs:element name="ContactPhone" type="xs:string" minOccurs="0"/>
+				<xs:element name="HazMatPlacards" type="xs:boolean" minOccurs="0"/>
+				<xs:element name="HazMatPlacardsDetails" type="xs:string" minOccurs="0"/>
+				<xs:element name="HazMatEMSNumber" type="xs:string" minOccurs="0"/>
+				<xs:element name="Comments" type="xs:string" minOccurs="0"/>
+				<xs:element ref="HazMatFlashPointTemp" minOccurs="0"/>
+			</xs:all>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="HazMatFlashPointTemp">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:float">
+					<xs:attribute name="uom" type="TypeTemperatureUOM"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Weights">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Weight" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Weight">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:double">
+					<xs:attribute name="type" use="required">
+						<xs:simpleType>
+							<xs:restriction base="xs:string">
+								<xs:enumeration value="actual"/>
+								<xs:enumeration value="planned"/>
+								<xs:enumeration value="ordered"/>
+								<xs:enumeration value="delivered"/>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:attribute>
+					<xs:attribute name="uom" type="xs:string" use="required"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Quantities">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Quantity" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Quantity">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:float">
+					<xs:attribute name="type" use="required">
+						<xs:simpleType>
+							<xs:restriction base="xs:string">
+								<xs:enumeration value="ordered"/>
+								<xs:enumeration value="planned"/>
+								<xs:enumeration value="actual"/>
+								<xs:enumeration value="delivered"/>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:attribute>
+					<xs:attribute name="uom" type="xs:string" use="required"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Plan">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Events" minOccurs="1" maxOccurs="1"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Events">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Event" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Event">
+		<xs:complexType>
+			<xs:all>
+				<xs:element ref="Dates" minOccurs="1"/>
+				<xs:element ref="AppointmentType" minOccurs="0"/>
+				<xs:element ref="Address" minOccurs="1"/>
+				<xs:element name="Shipments" minOccurs="0">
+					<xs:complexType>
+						<xs:choice>
+							<xs:sequence minOccurs="0">
+								<xs:element ref="ReferenceNumbers"/>
+							</xs:sequence>
+							<xs:sequence minOccurs="0">
+								<xs:element ref="Shipment" maxOccurs="unbounded"/>
+							</xs:sequence>
+						</xs:choice>
+					</xs:complexType>
+				</xs:element>
+				<xs:element ref="ReferenceNumbers" minOccurs="0"/>
+				<xs:element ref="Notes" minOccurs="0"/>
+			</xs:all>
+			<xs:attribute name="type" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="Pickup"/>
+						<xs:enumeration value="Drop"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="sequenceNum" type="xs:int"/>
+			<xs:attribute name="internalId" type="xs:long"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Dates">
+		<xs:complexType>
+			<xs:choice>
+				<xs:sequence>
+					<xs:element ref="Date" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:sequence>
+					<xs:element ref="Pickup"/>
+					<xs:element ref="Drop"/>
+				</xs:sequence>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Date">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute name="type" type="xs:string" use="required"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Contacts">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Contact" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Contact">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Name" type="xs:string" minOccurs="0"/>
+				<xs:element ref="ContactMethods" minOccurs="0"/>
+			</xs:sequence>
+			<xs:attribute name="type" type="xs:string" use="optional"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ContactMethods">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="ContactMethod" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ContactMethod">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute name="sequenceNum" type="xs:int"/>
+					<xs:attribute name="type" use="required">
+						<xs:simpleType>
+							<xs:restriction base="xs:string">
+								<xs:enumeration value="email"/>
+								<xs:enumeration value="fax"/>
+								<xs:enumeration value="phone"/>
+								<xs:enumeration value="Email"/>
+								<xs:enumeration value="Fax"/>
+								<xs:enumeration value="Phone"/>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:attribute>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Shipment">
+		<xs:complexType>
+			<xs:all>
+				<xs:element name="AssignedTo" type="xs:string" minOccurs="0"/>
+				<xs:element ref="Enterprise" minOccurs="0"/>
+				<xs:element ref="ReferenceNumbers"/>
+				<xs:element ref="Comments" minOccurs="0"/>
+				<xs:element name="Dimensions" type="TypeShipmentDimensions" minOccurs="0"/>
+				<xs:element ref="EquipmentList" minOccurs="0"/>
+				<xs:element ref="ShipmentServices" minOccurs="0"/>
+				<xs:element ref="Dates"/>
+				<xs:element ref="Shipper"/>
+				<xs:element ref="Consignee"/>
+				<xs:element ref="ItemGroups"/>
+				<xs:element ref="PriceSheets" minOccurs="0"/>
+				<xs:element ref="Payment"/>
+				<xs:element ref="Notes" minOccurs="0"/>
+			</xs:all>
+			<xs:attribute name="type" type="xs:string" use="required"/>
+			<xs:attribute name="action" type="TypeAction"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Comments">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Comment"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Comment">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="TypeVariableString_0_2048">
+					<xs:attribute name="type" type="xs:string" use="required"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="EquipmentList">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Equipment" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Dimensions">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Dimension" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="type" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Dimension">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:double">
+					<xs:attribute name="type" type="xs:string"/>
+					<xs:attribute name="dim">
+						<xs:simpleType>
+							<xs:restriction base="xs:string">
+								<xs:enumeration value="Length"/>
+								<xs:enumeration value="Width"/>
+								<xs:enumeration value="Height"/>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:attribute>
+					<xs:attribute name="uom" type="xs:string"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Pickup">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Date" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Drop">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Date" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Shipper">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Address"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="AppointmentTime">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute name="type" use="required">
+						<xs:simpleType>
+							<xs:restriction base="xs:string">
+								<xs:enumeration value="earliest"/>
+								<xs:enumeration value="latest"/>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:attribute>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Consignee">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Address"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="PriceSheets">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="PriceSheet" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="PriceSheet">
+		<xs:complexType>
+			<xs:all>
+				<xs:element name="SCAC" type="xs:string" minOccurs="0"/>
+				<xs:element name="Name" type="xs:string" minOccurs="0"/>
+				<xs:element name="Mode" type="xs:string" minOccurs="0"/>
+				<xs:element name="Service" type="xs:string" minOccurs="0"/>
+				<xs:element name="ServiceDays" type="xs:float" minOccurs="0"/>
+				<xs:element ref="Carrier" minOccurs="0"/>
+				<xs:element name="ContractId" type="xs:string" minOccurs="0"/>
+				<xs:element name="DestinationService" type="xs:string" minOccurs="0"/>
+				<xs:element name="OriginService" type="xs:string" minOccurs="0"/>
+				<xs:element ref="Charges" minOccurs="0"/>
+			</xs:all>
+			<xs:attribute name="type" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="Charge"/>
+						<xs:enumeration value="Cost"/>
+						<xs:enumeration value="Carrier"/>
+						<xs:enumeration value="Customer"/>
+						<xs:enumeration value="VendorRate"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="isSelected" type="xs:boolean"/>
+			<xs:attribute name="currencyCode" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Carrier">
+		<xs:complexType>
+			<xs:all>
+				<xs:element name="SCAC" type="xs:string" minOccurs="0"/>
+				<xs:element name="Name" type="xs:string" minOccurs="0"/>
+				<xs:element name="Id" type="xs:string" minOccurs="0"/>
+				<xs:element name="Mode" type="xs:string" minOccurs="0"/>
+				<xs:element name="Service" type="xs:string" minOccurs="0"/>
+				<xs:element name="ServiceDays" type="xs:float" minOccurs="0"/>
+			</xs:all>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Activities">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Activity" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Activity">
+		<xs:complexType>
+			<xs:all>
+				<xs:element name="ActivityID" type="xs:string" minOccurs="0"/>
+				<xs:element name="Summary" type="xs:string" minOccurs="0"/>
+				<xs:element name="Priority" type="xs:string" minOccurs="0"/>
+				<xs:element name="Required" type="xs:boolean" minOccurs="0"/>
+				<xs:element name="Status" type="xs:string" minOccurs="0"/>
+				<xs:element name="AssignedTo" type="xs:string" minOccurs="0"/>
+				<xs:element name="PlannedDate" type="xs:string" minOccurs="0"/>
+				<xs:element name="PercentageComplete" type="xs:string" minOccurs="0"/>
+				<xs:element name="CompletedDate" type="xs:string" minOccurs="0"/>
+				<xs:element name="StatusDetails" type="xs:string" minOccurs="0"/>
+				<xs:element name="Location" type="TypeLocationEnvelope" minOccurs="0"/>
+				<xs:element ref="Contact" minOccurs="0"/>
+			</xs:all>
+			<xs:attribute name="action" type="xs:string"/>
+			<xs:attribute name="type" type="xs:string" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Category">
+		<xs:complexType>
+			<xs:all>
+				<xs:element name="Code" type="xs:string" minOccurs="1"/>
+				<xs:element name="Label" type="xs:string" minOccurs="1"/>
+			</xs:all>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="TransportReminder">
+		<xs:complexType>
+			<xs:all>
+				<xs:element name="Message" type="xs:string" minOccurs="1"/>
+				<xs:element name="CompleteBy" type="xs:string" minOccurs="1"/>
+				<xs:element name="CompletedDate" type="xs:string" minOccurs="1"/>
+				<xs:element name="Title" type="xs:string" minOccurs="1"/>
+				<xs:element ref="Category" minOccurs="1"/>
+			</xs:all>
+			<xs:attribute name="internalId" type="xs:long" use="required"/>
+			<xs:attribute name="loadPrimaryReference" type="xs:string" use="required"/>
+			<xs:attribute name="createDate" type="xs:string" use="required"/>
+			<xs:attribute name="createBy" type="xs:string" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="TransportReminders">
+		<xs:complexType>
+			<xs:sequence minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="TransportReminder"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="TypeLocationEnvelope">
+		<xs:sequence>
+			<xs:element ref="Address" minOccurs="0"/>
+			<xs:element name="Dates" type="TypeDates" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="thirdParty" type="xs:string"/>
+	</xs:complexType>
+	<xs:complexType name="TypeDates">
+		<xs:sequence>
+			<xs:element ref="Date" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TypeItemDimensions">
+		<xs:sequence>
+			<xs:element name="Dimension" minOccurs="0" maxOccurs="unbounded" type="TypeItemDimension"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TypeItemDimension">
+		<xs:simpleContent>
+			<xs:extension base="xs:float">
+				<xs:attribute name="type">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:enumeration value=""/>
+							<xs:enumeration value="actual"/>
+							<xs:enumeration value="planned"/>
+							<xs:enumeration value="Height"/>
+							<xs:enumeration value="Length"/>
+							<xs:enumeration value="Width"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+				<xs:attribute name="dim">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:enumeration value=""/>
+							<xs:enumeration value="Height"/>
+							<xs:enumeration value="Length"/>
+							<xs:enumeration value="Width"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+				<xs:attribute name="uom" type="xs:string"/>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:simpleType name="TypeVariableString_0_255">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="0"/>
+			<xs:maxLength value="255"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TypeVariableString_1_255">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="255"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TypeVariableString_0_2048">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="0"/>
+			<xs:maxLength value="2048"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TypeAction">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[Aa][Dd][Dd]"/>
+			<xs:pattern value="[Cc][Aa][Nn][Cc][Ee][Ll]"/>
+			<xs:pattern value="[Ii][Gg][Nn][Oo][Rr][Ee]"/>
+			<xs:pattern value="[Uu][Pp][Dd][Aa][Tt][Ee]"/>
+			<xs:pattern value="[Uu][Pp][Dd][Aa][Tt][Ee][Oo][Rr][Aa][Dd][Dd]"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TypeTemperatureUOM">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="C"/>
+			<xs:enumeration value="F"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="TypeItemReference">
+		<xs:simpleContent>
+			<xs:extension base="TypeVariableString_1_255">
+				<xs:attribute name="type" type="xs:string" use="required"/>
+				<xs:attribute name="isPrimary" type="xs:boolean"/>
+				<xs:attribute name="action">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:enumeration value="Add"/>
+							<xs:enumeration value="Delete"/>
+							<xs:enumeration value="Replace"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:complexType name="TypeItemReferences">
+		<xs:sequence>
+			<xs:element name="ReferenceNumber" type="TypeItemReference" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TypeShipmentDimensions">
+		<xs:sequence>
+			<xs:element name="Dimension" type="TypeShipmentDimension" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TypeLoad">
+		<xs:all>
+			<xs:element name="AssignedTo" type="xs:string" minOccurs="0"/>
+			<xs:element ref="Enterprise" minOccurs="0"/>
+			<xs:element ref="ReferenceNumbers"/>
+			<xs:element ref="Services" minOccurs="0"/>
+			<xs:element ref="Payment"/>
+			<xs:element ref="ItemGroups" minOccurs="0"/>
+			<xs:element ref="Plan" minOccurs="0"/>
+			<xs:element ref="PriceSheets" minOccurs="0"/>
+			<xs:element name="Shipments" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element ref="Shipment" maxOccurs="unbounded" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element ref="Notes" minOccurs="0"/>
+			<xs:element ref="Activities" minOccurs="0"/>
+			<xs:element ref="Comments" minOccurs="0"/>
+			<xs:element ref="Dimensions" minOccurs="0"/>
+			<xs:element ref="InternationalDetails" minOccurs="0"/>
+			<xs:element ref="TransportReminders" minOccurs="0"/>
+		</xs:all>
+		<xs:attribute name="action" type="TypeAction"/>
+		<xs:attribute name="type">
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="Regular"/>
+					<xs:enumeration value="CreatedForFB"/>
+					<xs:enumeration value="CustomerLoad"/>
+					<xs:enumeration value="ExecutionLoad"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="TypeService">
+		<xs:simpleContent>
+			<xs:extension base="xs:string">
+				<xs:attribute name="code" type="xs:string"/>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:complexType name="TypeShipmentDimension">
+		<xs:annotation>
+			<xs:documentation>Shipment dimensions are used for specifying rating count (e.g. pallet count) or linear feet. Either the type or the dim attribute can used to specify LinearFeet or RatingCount.</xs:documentation>
+		</xs:annotation>
+		<xs:simpleContent>
+			<xs:extension base="xs:float">
+				<xs:attribute name="type">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:enumeration value=""/>
+							<xs:enumeration value="LinearFeet"/>
+							<xs:enumeration value="RatingCount"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+				<xs:attribute name="dim">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:enumeration value=""/>
+							<xs:enumeration value="LinearFeet"/>
+							<xs:enumeration value="RatingCount"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:attribute>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:element name="ServiceType" abstract="true" type="TypeService"/>
+	<xs:element name="Service" substitutionGroup="ServiceType"/>
+	<xs:element name="ServiceCode" substitutionGroup="ServiceType"/>
+	<xs:element name="ShipmentServices" abstract="true"/>
+	<xs:element name="Services" substitutionGroup="ShipmentServices">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="ServiceType" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ServiceList" substitutionGroup="ShipmentServices">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="ServiceType" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Equipment">
+		<xs:complexType>
+			<xs:attribute name="code" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ScheduledEquipment">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="EquipmentMove" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="EquipmentMove">
+		<xs:complexType>
+			<xs:all>
+				<xs:element name="Equipment" minOccurs="1" maxOccurs="1">
+					<xs:complexType>
+						<xs:all>
+							<xs:element name="EquipmentNumber" type="xs:string" minOccurs="0" maxOccurs="1"/>
+							<xs:element name="ReservationNumber" type="xs:string" minOccurs="0" maxOccurs="1"/>
+						</xs:all>
+						<xs:attribute name="action" type="TypeAction"/>
+					</xs:complexType>
+				</xs:element>
+			</xs:all>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ChargeCurrency">
+		<xs:complexType>
+			<xs:all>
+				<xs:element name="OwnerCurrency" type="xs:string"/>
+				<xs:element name="CurrencyCode" type="xs:string"/>
+				<xs:element name="ExchangeDate" type="xs:string"/>
+				<xs:element name="Rate" type="xs:double"/>
+				<xs:element name="Total" type="xs:double"/>
+				<xs:element name="ExchangeRate" type="xs:double"/>
+			</xs:all>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Charge">
+		<xs:complexType>
+			<xs:all>
+				<xs:element name="Description" type="xs:string" minOccurs="0"/>
+				<xs:element name="EdiCode" type="xs:string" minOccurs="0"/>
+				<xs:element name="Amount" type="xs:float" minOccurs="0"/>
+				<xs:element name="Rate" type="xs:float" minOccurs="0"/>
+				<xs:element name="RateQualifier" type="xs:string" minOccurs="0"/>
+				<xs:element name="FreightClass" type="xs:float" minOccurs="0"/>
+				<xs:element name="FakFreightClass" type="xs:float" minOccurs="0"/>
+				<xs:element name="Quantity" type="xs:double" minOccurs="0"/>
+				<xs:element name="DimWeight" type="xs:double" minOccurs="0"/>
+				<xs:element name="Weight" type="xs:double" minOccurs="0"/>
+				<xs:element ref="ReferenceNumbers" minOccurs="0"/>
+				<xs:element ref="ChargeCurrency" minOccurs="0"/>
+			</xs:all>
+			<xs:attribute name="sequenceNum" type="xs:int"/>
+			<xs:attribute name="type">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="ITEM"/>
+						<xs:enumeration value="DEFICIT"/>
+						<xs:enumeration value="DISCOUNT"/>
+						<xs:enumeration value="MG_MINMAX_ADJ"/>
+						<xs:enumeration value="ACCESSORIAL"/>
+						<xs:enumeration value="ACCESSORIAL_FUEL"/>
+						<xs:enumeration value="ACCESSORIAL_PERCENTAGE_TOTAL"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="itemGroupId" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Charges">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="Charge" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="AppointmentType">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute name="code" type="xs:string"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="Note">
+		<xs:complexType>
+			<xs:sequence maxOccurs="unbounded" minOccurs="0">
+				<xs:element name="Comment" minOccurs="0">
+					<xs:complexType>
+						<xs:simpleContent>
+							<xs:extension base="TypeVariableString_0_2048">
+								<xs:attribute name="user" type="xs:string"/>
+								<xs:attribute name="dateTime" type="xs:string"/>
+							</xs:extension>
+						</xs:simpleContent>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+			<xs:attribute name="type" type="xs:string" use="optional"/>
+			<xs:attribute name="subject" type="xs:string"/>
+			<xs:attribute name="priority" type="xs:string"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="InternationalDetails">
+		<xs:complexType>
+			<xs:all>
+				<xs:element name="MoveType" type="xs:string" minOccurs="0"/>
+				<xs:element name="VesselName" type="xs:string" minOccurs="0"/>
+				<xs:element name="VoyageNumber" type="xs:string" minOccurs="0"/>
+				<xs:element name="LLoydsCode" type="xs:string" minOccurs="0"/>
+				<xs:element ref="LetterOfCredit" minOccurs="0"/>
+				<xs:element name="ImmediateTransportationNumber" type="xs:string" minOccurs="0"/>
+				<xs:element name="ImmediateTransportationDate" type="xs:string" minOccurs="0"/>
+				<xs:element name="ImmediateExportNumber" type="xs:string" minOccurs="0"/>
+				<xs:element name="InternalTransactionNumber" type="xs:string" minOccurs="0"/>
+				<xs:element name="ElectronicExportInformation" type="xs:string" minOccurs="0"/>
+				<xs:element name="ExportDeclaration" type="xs:string" minOccurs="0"/>
+				<xs:element name="USAMSNumber" type="xs:string" minOccurs="0"/>
+				<xs:element name="DestinationControlStatement" type="xs:string" minOccurs="0"/>
+				<xs:element name="ISFShipmentType" type="xs:string" minOccurs="0"/>
+				<xs:element name="ISFBondHolder" type="xs:string" minOccurs="0"/>
+				<xs:element name="ISFBondNumber" type="xs:string" minOccurs="0"/>
+				<xs:element name="SuretyNumber" type="xs:string" minOccurs="0"/>
+				<xs:element name="PointOfOrigin" type="TypeLocationEnvelope" minOccurs="0"/>
+				<xs:element name="ContainerStuffingLocation" type="TypeLocationEnvelope" minOccurs="0"/>
+				<xs:element name="ContainerStufferLocation" type="TypeLocationEnvelope" minOccurs="0"/>
+				<xs:element name="PortOfEntry" type="TypeLocationEnvelope" minOccurs="0"/>
+				<xs:element name="PortOfExport" type="TypeLocationEnvelope" minOccurs="0"/>
+				<xs:element name="FirstPortOfUnlading" type="TypeLocationEnvelope" minOccurs="0"/>
+				<xs:element name="FinalPortOfDestination" type="TypeLocationEnvelope" minOccurs="0"/>
+				<xs:element name="FinalCountryOfDestination" type="TypeLocationEnvelope" minOccurs="0"/>
+				<xs:element ref="GenericField" minOccurs="0"/>
+				<xs:element name="AESVesselFlag" type="xs:string" minOccurs="0"/>
+				<xs:element name="AESImportEntryNumber" type="xs:string" minOccurs="0"/>
+				<xs:element name="AESInbondType" type="xs:string" minOccurs="0"/>
+				<xs:element name="AESRelatedCompanies" type="xs:string" minOccurs="0"/>
+				<xs:element name="AESRoutedTransaction" type="xs:string" minOccurs="0"/>
+				<xs:element name="ReasonForExport" type="xs:string" minOccurs="0"/>
+				<xs:element name="ECCN" type="xs:string" minOccurs="0"/>
+				<xs:element name="BlanketPeriodBeginDate" type="xs:string" minOccurs="0"/>
+				<xs:element name="BlanketPeriodEndDate" type="xs:string" minOccurs="0"/>
+				<xs:element name="IsDECPreviligeAvailable" type="xs:boolean" minOccurs="0"/>
+				<xs:element name="AesCarrierCode" type="xs:string" minOccurs="0"/>
+				<xs:element name="ActionCode1" type="xs:string" minOccurs="0"/>
+				<xs:element name="ActionCode2" type="xs:string" minOccurs="0"/>
+				<xs:element name="IncoTerms" type="xs:string" minOccurs="0"/>
+				<xs:element name="ImportExport" type="xs:string" minOccurs="0"/>
+				<xs:element name="VesselIMO" type="xs:string" minOccurs="0"/>
+				<xs:element name="VesselID" type="xs:string" minOccurs="0"/>
+				<xs:element name="VoyageService" type="xs:string" minOccurs="0"/>
+			</xs:all>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="LetterOfCredit">
+		<xs:complexType>
+			<xs:all>
+				<xs:element name="Number" type="xs:string" minOccurs="0"/>
+				<xs:element name="IssuedDate" type="xs:string" minOccurs="0"/>
+				<xs:element name="ExpirationDate" type="xs:string" minOccurs="0"/>
+			</xs:all>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="GenericField">
+		<xs:complexType>
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute name="type" type="xs:string"/>
+					<xs:attribute name="format" type="xs:string"/>
+				</xs:extension>
+			</xs:simpleContent>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="GeoLoc">
+		<xs:complexType>
+			<xs:attribute name="latDegrees">
+				<xs:simpleType>
+					<xs:restriction base="xs:double">
+						<xs:minInclusive value="-90"/>
+						<xs:maxInclusive value="90"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="latDirection">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value=""/>
+						<xs:enumeration value="N"/>
+						<xs:enumeration value="S"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="longDegrees">
+				<xs:simpleType>
+					<xs:restriction base="xs:double">
+						<xs:minInclusive value="-180"/>
+						<xs:maxInclusive value="180"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="longDirection">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value=""/>
+						<xs:enumeration value="E"/>
+						<xs:enumeration value="W"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+
+<xs:complexType name="MercuryGateMessage">
+    <xs:sequence>
+        <xs:choice>
+            <xs:element ref="Load" maxOccurs="unbounded"/>
+            <xs:element ref="MasterBillOfLading" maxOccurs="unbounded"/>
+        </xs:choice>
+    </xs:sequence>
+</xs:complexType>
+
+	
+</xs:schema>
